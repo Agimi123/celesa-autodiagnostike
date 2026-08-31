@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://Agimi123.github.io/celesa-autodiagnostike/sitemap.xml

@@ -1,31 +1,29 @@
-Përshkrim i shpejtë dhe udhëzime
---------------------------------
+Përmbledhje e projektit
+-----------------------
 
-Skedarët:
-- index.html  -> Faqja kryesore (përmban të gjitha seksionet dhe JSON-LD)
-- styles.css  -> Stilet (mobile-first)
-- script.js   -> Sjelljet interaktive (modale brand, smooth scroll)
-- assets/     -> Vendosni këtu imazhet: hero-car.svg, audi.svg, vw.svg, bmw.svg, toyota.svg, mercedes.svg, map-placeholder.svg
+Kjo është një version i rifreskuar, modern dhe mobile‑first i faqes për "Celesa & Autodiagnostike Kapxhiu". Faqja përmban:
+- Hero modern me CTA të forta (click-to-call dhe WhatsApp)
+- Seksione të optimizuara për SEO: meta tags, JSON-LD dhe sitemap.xml
+- Modal interaktiv për markat me shembuj fotografish (placeholder)
+- Floating CTA (telefon & WhatsApp) e dukshme në çdo faqe
+- Mobile navigation dhe animacione të lehta
 
-Gjëra që duhen bërë pas:
-1) Zëvendësoni imazhet placeholder me fotot reale (shuma e saktë për secilën markë).
-2) Shtoni favicon dhe logo reale.
-3) Nëse dëshironi të keni form kontakti, konfiguroni backend ose përdorni Formspree/Netlify Forms.
-4) Gjeneroni sitemap.xml dhe robots.txt, dërgoni në Google Search Console.
-5) Kompresoni imazhet (WebP/AVIF) dhe aktivizoni caching për performancë.
-6) Shtoni Google Analytics / Matomo për ndjekje konvertimesh.
+Si të publikoni (GitHub Pages):
+1) Në repo: Settings > Pages > Branch: main, folder: / (root) > Save
+2) Prisni disa minuta; faqja do të jetë aktive në: https://Agimi123.github.io/celesa-autodiagnostike/
 
-SEO & Konvertim — rekomandime:
-- Përdorni tituj unike në çdo faqe (Title + H1).
-- Mbushni meta description çdo subpage me fjalë kyçe lokale: "Tiranë, programim çelësa".
-- Përdorni alt text të shpjegueshëm për çdo foto (p.sh. "Audi A4 2018 - programim çelësa").
-- Lehtësisht i indeksueshëm: përdorni semantikë HTML (h1/h2/p/ul) dhe JSON-LD (e vendosur).
-- CTA të dukshëm (tel + WhatsApp) për çdo seksion.
-- Krijoni faqe të veçanta për secilën shërbim/markë për SEO local (p.sh. /shërbimet/programim-celesa).
+Si të shkarkoni ZIP:
+- https://github.com/Agimi123/celesa-autodiagnostike/archive/refs/heads/main.zip
 
-Nëse doni, unë mund:
-- T'ju bëj një ZIP dhe ta ngarkoj këtu, ose
-- T'i shtoj tekstet SEO (meta + përshkrime specifike për faqet e markave), ose
-- T'ju ndihmoj për vendosjen në një host (p.sh. Netlify, Vercel, cPanel).
+Si të zëvendësoni imazhet:
+- Vendosni imazhet tuaja në folderin assets/ dhe përdorni të njëjtin emër ose përditësoni path në index.html
+- Përdorni WebP për performancë dhe konvertoni me kompresim të lehtë
 
-Kontaktoni për ndryshime specifike (stil, ngjyra, foto, tekst) dhe unë i përshtas menjëherë.
+Analytics & SEO:
+- Nëse dëshironi, mund të shtoj snippet për Google Analytics/GA4 ose Matomo. Ju jepni Measurement ID ose unë vendos placeholder.
+
+Nëse doni që unë:
+- të aktivoj GitHub Pages për ju (unë mund t'ju tregoj hap pas hapi, por Settings akses kërkohet nga ju në UI),
+- të zëvendësoj placeholder SVG me foto reale (ngarkojini këtu dhe unë i komitoj),
+- të shtoj form kontakti funksional (Formspree/Netlify Forms),
+thoni "aktivizo pages", "ngarkoj imazhet", ose "shto form".

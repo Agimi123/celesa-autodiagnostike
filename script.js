@@ -1,9 +1,20 @@
-// Mobile-first interactive behavior for brand modals and UI helpers
+// Modern interactive behaviors
 document.addEventListener('DOMContentLoaded', function(){
-  // Year in footer
-  document.getElementById('year').textContent = new Date().getFullYear();
+  // footer year
+  const y = document.getElementById('year'); if(y) y.textContent = new Date().getFullYear();
 
-  // Brand modal logic
+  // Mobile nav toggle
+  const navToggle = document.querySelector('.nav-toggle');
+  const mobileNav = document.querySelector('.mobile-nav');
+  if(navToggle && mobileNav){
+    navToggle.addEventListener('click', ()=>{
+      const opened = mobileNav.getAttribute('aria-hidden') !== 'false';
+      mobileNav.setAttribute('aria-hidden', opened ? 'false' : 'true');
+      mobileNav.style.display = opened ? 'flex' : 'none';
+    });
+  }
+
+  // Brand modal logic with simple carousel placeholder
   const brandButtons = document.querySelectorAll('.brand-item');
   const modal = document.getElementById('brandModal');
   const modalTitle = document.getElementById('modalTitle');
@@ -13,49 +24,47 @@ document.addEventListener('DOMContentLoaded', function(){
   const modalCall = document.getElementById('modalCall');
   const modalWhats = document.getElementById('modalWhats');
 
-  const servicesListHTML = (brand) => {
+  function servicesFor(brand){
     const common = [
-      "Programim çelësa (këndi, all key lost kur është i mundur)",
-      "Diagnozë dhe riparim ECU/TCU",
-      "Riparim softuer airbag",
-      "Kalibrim instrumentash dhe kodim module"
+      'Programim çelësa (përfshirë all key lost kur është i mundur)',
+      'Diagnozë dhe riparim ECU/TCU',
+      'Riparim softuer airbag',
+      'Kalibrim instrumentash dhe kodim module'
     ];
-    return `<p>Shërbimet për ${brand}:</p><ul>` + common.map(s=>`<li>${s}</li>`).join('') + `</ul>`;
+    return '<ul>' + common.map(s => '<li>'+s+'</li>').join('') + '</ul>';
   }
 
-  brandButtons.forEach(btn=>{
+  brandButtons.forEach(btn => {
     btn.addEventListener('click', ()=>{
       const brand = btn.dataset.brand || btn.textContent;
-      const img = btn.dataset.img || 'assets/car-placeholder.svg';
+      const img = btn.dataset.img || 'assets/hero-car.svg';
       modalTitle.textContent = brand;
       modalImg.src = img;
-      modalImg.alt = brand + " - shembull foto";
-      modalDesc.innerHTML = servicesListHTML(brand);
-      modalCall.href = "tel:+355693731281";
-      modalWhats.href = "https://wa.me/355693731281?text=Persh%C3%ABtim%2C%20dua%20informacione%20p%C3%ABr%20" + encodeURIComponent(brand);
+      modalImg.alt = brand + ' - shembull foto';
+      modalDesc.innerHTML = '<p>Shërbimet për '+brand+':</p>' + servicesFor(brand);
+      modalCall.href = 'tel:+355693731281';
+      modalWhats.href = 'https://wa.me/355693731281?text=' + encodeURIComponent('Persh%C3%ABtim, dua informacion per ' + brand);
       modal.setAttribute('aria-hidden','false');
+      modal.style.display = 'flex';
       document.body.style.overflow = 'hidden';
     });
   });
 
-  modalClose.addEventListener('click', closeModal);
-  modal.addEventListener('click', function(e){
-    if(e.target === modal) closeModal();
-  });
-  function closeModal(){
-    modal.setAttribute('aria-hidden','true');
-    document.body.style.overflow = '';
-  }
+  if(modalClose){ modalClose.addEventListener('click', closeModal); }
+  if(modal){ modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); }); }
+  function closeModal(){ modal.setAttribute('aria-hidden','true'); modal.style.display = 'none'; document.body.style.overflow = ''; }
 
   // Smooth scroll for anchor links
   document.querySelectorAll('a[href^="#"]').forEach(a=>{
     a.addEventListener('click', function(e){
       const targetId = this.getAttribute('href').substring(1);
       const target = document.getElementById(targetId);
-      if(target){
-        e.preventDefault();
-        target.scrollIntoView({behavior:'smooth', block:'start'});
-      }
+      if(target){ e.preventDefault(); target.scrollIntoView({behavior:'smooth', block:'start'}); }
     });
   });
+
+  // Lazyload images (native) - already using loading="lazy"
+
+  // Accessibility: focus trap small for modal (basic)
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ closeModal(); } });
 });
